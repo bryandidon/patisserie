@@ -174,6 +174,8 @@ if (parfums) {
     // Fiche bûches : le titre, l'onglet et la barre du bas prennent le nom du parfum choisi
     const nom = 'Bûche ' + choix;
     document.querySelectorAll('[data-parfum-titre], .barre__nom').forEach((el) => { el.textContent = nom; });
+    const prix = [...document.querySelectorAll('.produit__texte .card__prix')].find((p) => !p.hidden);
+    document.querySelectorAll('.barre__info').forEach((el) => { if (prix) el.textContent = prix.textContent.trim(); });
     document.title = nom + ' · Bryan Didon – Haute Pâtisserie';
   };
   btns.forEach((btn) => btn.addEventListener('click', () => choisir(btn.dataset.parfumBtn)));
@@ -436,7 +438,7 @@ if (filtres) {
   let info = 'Retrait à l’heure choisie';
   if (fiche) {
     const titre = fiche.querySelector('.produit__titre');
-    const prix = fiche.querySelector('.card__prix');
+    const prix = [...fiche.querySelectorAll('.card__prix')].find((p) => !p.hidden);
     const premier = fiche.querySelector('.prices dd, .format__prix');
     nom = titre ? titre.innerHTML : nom;
     info = prix ? prix.textContent.trim() : premier ? 'à partir de ' + premier.textContent.trim() : '';
