@@ -493,15 +493,15 @@ main { overflow-x: clip; }
 .footer__newsletter { max-width: 34rem; margin: 0 auto; padding: 2.75rem var(--gap) 2.25rem; text-align: center; border-top: 1px solid var(--trait); }
 .footer__newsletter-titre { margin: 0 0 1rem; font-size: var(--step-1); line-height: 1.3; color: var(--nuit); }
 .footer__newsletter-champ, .nl-pop__form { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
-.footer__newsletter input[type="email"], .nl-pop__form input[type="email"] {
+.footer__newsletter input[type="email"], .nl-pop__form input[type="email"], .ouverture__nl input[type="email"] {
   flex: 1 1 14rem; min-width: 0; min-height: 48px; padding: .65rem 1.1rem;
   font: inherit; font-size: 1.1rem; color: var(--nuit);
   border: 1px solid var(--trait); border-radius: 999px; background: rgba(255, 255, 255, .8);
 }
-.footer__newsletter input[type="email"]:focus, .nl-pop__form input[type="email"]:focus { outline: none; border-color: var(--nuit); background: #fff; }
-.footer__newsletter input[aria-invalid="true"], .nl-pop__form input[aria-invalid="true"] { border-color: #a3402f; }
-.footer__newsletter .pill, .nl-pop__form .pill { flex: 0 0 auto; }
-.footer__newsletter button[disabled], .nl-pop__form button[disabled] { opacity: .6; cursor: wait; }
+.footer__newsletter input[type="email"]:focus, .nl-pop__form input[type="email"]:focus, .ouverture__nl input[type="email"]:focus { outline: none; border-color: var(--nuit); background: #fff; }
+.footer__newsletter input[aria-invalid="true"], .nl-pop__form input[aria-invalid="true"], .ouverture__nl input[aria-invalid="true"] { border-color: #a3402f; }
+.footer__newsletter .pill, .nl-pop__form .pill, .ouverture__nl .pill { flex: 0 0 auto; }
+.footer__newsletter button[disabled], .nl-pop__form button[disabled], .ouverture__nl button[disabled] { opacity: .6; cursor: wait; }
 .newsletter__retour { flex-basis: 100%; margin: .75rem 0 0; font-style: italic; color: var(--nuit); }
 .newsletter__retour:empty { display: none; }
 .newsletter__retour--erreur { color: #a3402f; }
@@ -743,6 +743,31 @@ main { overflow-x: clip; }
 
 /* Titre de l'accueil : volontairement discret */
 #hero-titre { font-size: clamp(.8rem, .7rem + .35vw, 1rem); }
+
+/* ---------- Écran d'ouverture avec décompte (voir ouverture.js, à retirer après l'ouverture) ---------- */
+html.attente body { overflow: hidden; }
+html.attente body > :not(.ouverture):not(svg) { display: none !important; }
+.ouverture {
+  position: fixed; inset: 0; z-index: 200; overflow-y: auto;
+  display: grid; place-items: center; padding: 1.5rem 1rem;
+  background: var(--ivoire) url("images/marbre.webp") center top / 2400px auto repeat;
+  transition: opacity 1.2s var(--ease);
+}
+.ouverture--fin { opacity: 0; pointer-events: none; }
+.ouverture__carte { width: 100%; max-width: 30rem; text-align: center; padding: 2.25rem 1.25rem 2rem; border: 1px solid var(--trait); background: rgba(248, 244, 241, .85); }
+.ouverture__logo { width: 9rem; height: auto; margin: 0 auto 1.4rem; }
+.ouverture__surtitre { margin: 0; font-family: var(--capitale); font-size: .85rem; letter-spacing: .3em; text-transform: uppercase; color: var(--or); }
+.ouverture__titre { margin: .5rem 0 1.4rem; font-family: var(--capitale); font-weight: 400; font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.9rem); letter-spacing: .12em; text-transform: uppercase; color: var(--nuit); }
+.ouverture__decompte { display: flex; justify-content: center; gap: .6rem; margin-bottom: 1.4rem; }
+.ouverture__decompte span { display: grid; gap: .2rem; min-width: 5rem; padding: .8rem .4rem .6rem; background: var(--nuit); color: #fff; border: 1px solid var(--or); }
+.ouverture__decompte b { font-family: var(--capitale); font-weight: 400; font-size: clamp(1.9rem, 1.5rem + 2vw, 2.8rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.ouverture__decompte small { font-size: .85rem; letter-spacing: .08em; color: var(--or-clair); }
+.ouverture__texte { margin: 0 0 1.5rem; font-style: italic; line-height: 1.45; color: var(--encre-doux); }
+.ouverture__nl { padding-top: 1.3rem; border-top: 1px solid var(--trait); }
+.ouverture__nl-titre { margin: 0 0 .8rem; color: var(--nuit); }
+.ouverture__reseaux { display: flex; justify-content: center; gap: 1.5rem; margin: 1.2rem 0 0; }
+.ouverture__reseaux a { color: var(--nuit); text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: .2em; }
+@media (min-width: 48em) { .ouverture__carte { padding: 3rem 2.75rem 2.5rem; } }
 
 /* Barre « Commander » en bas de l'écran (téléphone et tablette) :
    visible quand le bouton principal n'est plus à l'écran, et seulement panier vide
