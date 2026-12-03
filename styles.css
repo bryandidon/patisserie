@@ -758,6 +758,7 @@ html.attente body > :not(.ouverture):not(svg) { display: none !important; }
 .ouverture__logo { width: 9rem; height: auto; margin: 0 auto 1.4rem; }
 .ouverture__surtitre { margin: 0; font-family: var(--capitale); font-size: .85rem; letter-spacing: .3em; text-transform: uppercase; color: var(--or); }
 .ouverture__titre { margin: .5rem 0 1.4rem; font-family: var(--capitale); font-weight: 400; font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.9rem); letter-spacing: .12em; text-transform: uppercase; color: var(--nuit); }
+.ouverture__heure { margin: -.9rem 0 1.4rem; font-style: italic; color: var(--encre-doux); }
 .ouverture__decompte { display: flex; justify-content: center; gap: .6rem; margin-bottom: 1.4rem; }
 .ouverture__decompte span { display: grid; gap: .2rem; min-width: 5rem; padding: .8rem .4rem .6rem; background: var(--nuit); color: #fff; border: 1px solid var(--or); }
 .ouverture__decompte b { font-family: var(--capitale); font-weight: 400; font-size: clamp(1.9rem, 1.5rem + 2vw, 2.8rem); line-height: 1; font-variant-numeric: tabular-nums; }

@@ -16,6 +16,13 @@
 
   root.classList.add('attente');
 
+  // Visiteur dans un autre fuseau (ex. France) : on lui donne aussi son heure à lui.
+  function ailleurs() {
+    var d = new Date(OUVERTURE), h = d.getHours(), m = d.getMinutes();
+    if (h === 16 && m === 0) return '';
+    return ' · soit ' + h + '&nbsp;h' + (m ? deux(m) : '') + ' chez vous';
+  }
+
   function deux(n) { return (n < 10 ? '0' : '') + n; }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -28,6 +35,7 @@
         '<img class="ouverture__logo" src="images/logo-bryan-didon.webp" alt="Bryan Didon, Haute Pâtisserie" width="640" height="370">' +
         '<p class="ouverture__surtitre">Ouverture du site</p>' +
         '<h1 class="ouverture__titre" id="ouverture-titre">Aujourd’hui à 16&nbsp;h</h1>' +
+        '<p class="ouverture__heure">Heure de Guadeloupe' + ailleurs() + '</p>' +
         '<div class="ouverture__decompte" role="timer" aria-live="off">' +
           '<span><b data-h>00</b><small>heures</small></span>' +
           '<span><b data-m>00</b><small>minutes</small></span>' +
