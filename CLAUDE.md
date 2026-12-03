@@ -45,7 +45,7 @@ Site vitrine qui présente la marque et **redirige vers l'application de command
 - Umami Cloud (sans cookies), script dans le `<head>` de `index.html` et `liens.html`, limité aux domaines `bryandidon.fr` / `www.bryandidon.fr`. Clics suivis via les attributs `data-umami-event`.
 
 ## Site public
-- Écran d'ouverture avec décompte (`ouverture.js`, styles « Écran d'ouverture » dans `styles.css`) jusqu'au jeudi 3 décembre 2026 à 16 h (Guadeloupe) ; il disparaît tout seul à l'heure. Aperçu avant l'heure : `?apercu=bd`. Les robots voient le vrai site. À retirer ensuite (fichier, ligne `<script src="ouverture.js">` des pages, bloc CSS, test `attente` dans `script.js`).
+- Écran d'ouverture avec décompte (`ouverture.js`, styles « Écran d'ouverture » dans `styles.css`) jusqu'au jeudi 3 décembre 2026 à 18 h (Guadeloupe) ; il disparaît tout seul à l'heure. Aperçu avant l'heure : `?apercu=bd`. Les robots voient le vrai site. À retirer ensuite (fichier, ligne `<script src="ouverture.js">` des pages, bloc CSS, test `attente` dans `script.js`).
 - Code d'accès (`acces.js`) retiré le 3 décembre 2026 avec l'accord de Bryan ; le site est ouvert et indexable par Google (plus de `noindex`).
 
 ## Règles techniques

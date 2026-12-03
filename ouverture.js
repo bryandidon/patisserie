@@ -1,10 +1,10 @@
-/* Écran « Ouverture à 16 h » avec décompte – jeudi 3 décembre 2026.
-   À 16 h 00 (heure de Guadeloupe), l'écran disparaît tout seul et le site s'affiche.
+/* Écran « Ouverture à 18 h » avec décompte – jeudi 3 décembre 2026.
+   À 18 h 00 (heure de Guadeloupe), l'écran disparaît tout seul et le site s'affiche.
    Aperçu avant l'heure : ouvrir une page avec ?apercu=bd (mémorisé sur l'appareil).
    Après l'ouverture : supprimer ce fichier, la ligne <script src="ouverture.js"> des pages
    et le bloc « Écran d'ouverture » de styles.css. */
 (function () {
-  var OUVERTURE = Date.parse('2026-12-03T16:00:00-04:00');
+  var OUVERTURE = Date.parse('2026-12-03T18:00:00-04:00');
   var root = document.documentElement;
   if (Date.now() >= OUVERTURE) return;
   // Les robots (Google…) voient le vrai site.
@@ -19,7 +19,7 @@
   // Visiteur dans un autre fuseau (ex. France) : on lui donne aussi son heure à lui.
   function ailleurs() {
     var d = new Date(OUVERTURE), h = d.getHours(), m = d.getMinutes();
-    if (h === 16 && m === 0) return '';
+    if (h === 18 && m === 0) return '';
     return ' · soit ' + h + '&nbsp;h' + (m ? deux(m) : '') + ' chez vous';
   }
 
@@ -34,7 +34,7 @@
       '<div class="ouverture__carte">' +
         '<img class="ouverture__logo" src="images/logo-bryan-didon.webp" alt="Bryan Didon, Haute Pâtisserie" width="640" height="370">' +
         '<p class="ouverture__surtitre">Ouverture du site</p>' +
-        '<h1 class="ouverture__titre" id="ouverture-titre">Aujourd’hui à 16&nbsp;h</h1>' +
+        '<h1 class="ouverture__titre" id="ouverture-titre">Aujourd’hui à 18&nbsp;h</h1>' +
         '<p class="ouverture__heure">Heure de Guadeloupe' + ailleurs() + '</p>' +
         '<div class="ouverture__decompte" role="timer" aria-live="off">' +
           '<span><b data-h>00</b><small>heures</small></span>' +
