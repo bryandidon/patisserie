@@ -376,9 +376,8 @@ document.querySelectorAll('form[data-newsletter]').forEach(nlBrancher);
   let fait = false;
   const ouvrir = () => {
     if (fait) return;
-    // Pas par-dessus l'écran d'accès, le menu mobile ou le panier Takeat : on réessaie plus tard.
-    const occupe = document.documentElement.classList.contains('verrou') ||
-      document.querySelector('[data-menu]:not([hidden])') ||
+    // Pas par-dessus le menu mobile ou le panier Takeat : on réessaie plus tard.
+    const occupe = document.querySelector('[data-menu]:not([hidden])') ||
       [...document.querySelectorAll('iframe[src*="takeat.fr"]')].some((f) => {
         const r = f.getBoundingClientRect();
         return r.width > 0 && r.height > 0 && r.left < innerWidth && r.right > 0 && getComputedStyle(f).visibility !== 'hidden';

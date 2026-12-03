@@ -17,7 +17,7 @@ Site vitrine qui présente la marque et **redirige vers l'application de command
 - **Ne jamais mettre `data-umami-event` sur un lien Takeat** : Umami suit le lien après le clic et ferait quitter le site. Ces liens portent `data-suivi` / `data-suivi-*`, envoyés à Umami par `script.js`.
 - Le script Takeat est aussi en bas des pages produits.
 - Bouton « Commander Click & Collect » (`data-panier-ou-catalogue`) : panier vide → `/creations` ; panier rempli → panneau Takeat (lu dans `localStorage` `takeat:etat:bryan-didon`).
-- **Rester un maximum sur le site** : quand le code d'accès sera retiré, faire pointer le bouton Commander de `liens.html` vers `/creations`.
+- **Rester un maximum sur le site** : le bouton Commander de `liens.html` pointe vers `/creations`.
 - Liens produits : galette `091da5f4-b143-4d4c-8de2-aa8ad6f76f74`, bûche vanille `84724e96-a320-4502-a9fe-34a3eb0c1158`, bûche chocolat `f9de2f43-b2e2-47dc-886b-6cee0001b72b`, bûche exotique `a1e3f6e6-128f-41c9-b348-307a985ca5eb`, pâte à tartiner praliné vanille `74bd453e-48f6-4b58-99b2-41d4fa9a115b`.
 - Pâte à tartiner gianduja (9,50 €, page `/gianduja`) : lien Takeat `https://takeat.fr/bryan-didon/emporter?plat=e138ca73-d74f-41a6-b5e1-bb68dca4479f` sur la fiche et la carte du catalogue.
 - Vanille de Madagascar : lien Takeat `https://takeat.fr/bryan-didon/emporter?plat=7f5dac89-fa34-483f-a90c-27aaf26cb4c3` sur la fiche `/vanille` et la carte du catalogue.
@@ -44,8 +44,8 @@ Site vitrine qui présente la marque et **redirige vers l'application de command
 ## Statistiques
 - Umami Cloud (sans cookies), script dans le `<head>` de `index.html` et `liens.html`, limité aux domaines `bryandidon.fr` / `www.bryandidon.fr`. Clics suivis via les attributs `data-umami-event`.
 
-## Accès provisoire
-- Écran de code (`acces.js`) actif tant que le site n'est pas fini : ne pas le retirer sans l'accord de Bryan.
+## Site public
+- Code d'accès (`acces.js`) retiré le 3 décembre 2026 avec l'accord de Bryan ; le site est ouvert et indexable par Google (plus de `noindex`).
 
 ## Règles techniques
 - HTML / CSS / JavaScript simples, **sans framework**
