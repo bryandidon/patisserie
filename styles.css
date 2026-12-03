@@ -604,6 +604,7 @@ main { overflow-x: clip; }
 .maison__texte p { margin: 0 0 1.1em; }
 .maison__texte p:last-child { margin-bottom: 0; }
 .maison__texte--intro { margin-top: 1.5rem; text-align: center; color: var(--nuit); }
+.maison__accroche { margin: .5rem auto 0; max-width: 30rem; text-align: center; font-style: italic; font-size: var(--step-1); line-height: 1.4; color: var(--or); }
 .maison__partie { margin-top: var(--section); }
 .maison__action { margin: 2rem 0 0; text-align: center; }
 /* Images d'ambiance, en attendant les photos de Bryan */
