@@ -43,16 +43,16 @@ module.exports = async (req, res) => {
       from: { name: 'Site Bryan Didon', address: ADRESSE },
       to: ADRESSE,
       replyTo: { name: nom, address: email },
-      subject: `Site – ${sujet} – ${nom}`,
+      subject: `Site : ${sujet} (${nom})`,
       text: [
         `Nom : ${nom}`,
         `Email : ${email}`,
-        `Téléphone : ${telephone || '—'}`,
+        `Téléphone : ${telephone || 'non indiqué'}`,
         `Sujet : ${sujet}`,
         '',
         message,
         '',
-        '— Envoyé depuis le formulaire de contact de bryandidon.fr',
+        'Envoyé depuis le formulaire de contact de bryandidon.fr',
       ].join('\n'),
     });
     return res.status(200).json({ ok: true });
