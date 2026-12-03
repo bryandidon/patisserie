@@ -1,7 +1,7 @@
-# CLAUDE.md – Bryan Didon Haute Pâtisserie
+# CLAUDE.md – Bryan Didon Pâtisserie
 
 ## Marque
-- **Nom** : Bryan Didon Haute Pâtisserie
+- **Nom** : Bryan Didon Pâtisserie
 - **Localisation** : Guadeloupe
 - **Charte graphique** : doré et bleu profond ; style élégant et haut de gamme
 - **Logo** : monogramme « BD »

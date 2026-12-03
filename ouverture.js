@@ -32,7 +32,7 @@
     ecran.setAttribute('aria-labelledby', 'ouverture-titre');
     ecran.innerHTML =
       '<div class="ouverture__carte">' +
-        '<img class="ouverture__logo" src="images/logo-bryan-didon.webp" alt="Bryan Didon, Haute Pâtisserie" width="640" height="370">' +
+        '<img class="ouverture__logo" src="images/logo-bryan-didon.webp" alt="Bryan Didon, Pâtisserie" width="640" height="370">' +
         '<p class="ouverture__surtitre">Ouverture du site</p>' +
         '<h1 class="ouverture__titre" id="ouverture-titre">Aujourd’hui à 18&nbsp;h</h1>' +
         '<p class="ouverture__heure">Heure de Guadeloupe' + ailleurs() + '</p>' +

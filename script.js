@@ -176,7 +176,7 @@ if (parfums) {
     document.querySelectorAll('[data-parfum-titre], .barre__nom').forEach((el) => { el.textContent = nom; });
     const prix = [...document.querySelectorAll('.produit__texte .card__prix')].find((p) => !p.hidden);
     document.querySelectorAll('.barre__info').forEach((el) => { if (prix) el.textContent = prix.textContent.trim(); });
-    document.title = nom + ' · Bryan Didon Haute Pâtisserie';
+    document.title = nom + ' · Bryan Didon Pâtisserie';
   };
   btns.forEach((btn) => btn.addEventListener('click', () => choisir(btn.dataset.parfumBtn)));
   // Arrivée depuis l'accueil avec un parfum déjà choisi : /buches?parfum=chocolat
