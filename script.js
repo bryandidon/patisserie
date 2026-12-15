@@ -322,6 +322,7 @@ const nlBrancher = (form) => {
       if (!rep.ok || !res.ok) throw new Error(res.erreur || 'envoi');
       nlNoter('inscrit');
       try { if (window.umami) window.umami.track('Newsletter : inscription', { depuis: form.dataset.newsletter }); } catch (err) {}
+      if (window.bdMeta) window.bdMeta('Lead', { content_name: 'Newsletter' });
       form.classList.add('is-envoye');
       retour.textContent = 'Merci ! Un email de confirmation vient de vous être envoyé : cliquez sur le lien qu’il contient pour valider votre inscription.';
     } catch (err) {
@@ -378,6 +379,7 @@ document.querySelectorAll('form[data-newsletter]').forEach(nlBrancher);
     if (fait) return;
     // Pas par-dessus le menu mobile ou le panier Takeat : on réessaie plus tard.
     const occupe = document.documentElement.classList.contains('attente') ||
+      document.documentElement.classList.contains('bd-cookies-ouvert') ||
       document.querySelector('[data-menu]:not([hidden])') ||
       [...document.querySelectorAll('iframe[src*="takeat.fr"]')].some((f) => {
         const r = f.getBoundingClientRect();

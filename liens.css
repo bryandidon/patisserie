@@ -80,6 +80,7 @@ img { display: block; max-width: 100%; height: auto; }
   margin-top: auto; padding-top: 3rem;
   text-align: center; color: var(--encre-doux); font-size: .95rem;
 }
+.liens__pied a, .liens__pied button { color: inherit; }
 .liens__pied p { margin: 0; text-shadow: 0 0 14px var(--ivoire), 0 0 6px var(--ivoire), 0 0 2px var(--ivoire); }
 
 /* Apparition douce des boutons */

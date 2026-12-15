@@ -488,6 +488,10 @@ main { overflow-x: clip; }
   color: var(--encre-doux); font-size: var(--step--1);
 }
 .footer__bar p { margin: 0; }
+.footer__legal a, .footer__legal button { color: inherit; }
+.confidentialite h2 { margin: 2rem 0 .6rem; font-family: var(--capitale); font-weight: 400; font-size: 1rem; letter-spacing: .2em; text-transform: uppercase; color: var(--nuit); }
+.confidentialite h2:first-child { margin-top: 0; }
+.confidentialite a { color: var(--nuit); text-decoration-color: var(--or); text-underline-offset: .2em; }
 
 /* ---------- Newsletter ---------- */
 .footer__newsletter { max-width: 34rem; margin: 0 auto; padding: 2.75rem var(--gap) 2.25rem; text-align: center; border-top: 1px solid var(--trait); }
