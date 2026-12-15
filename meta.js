@@ -8,7 +8,10 @@
    - ViewContent : fiche produit (bûche selon le parfum choisi, praliné, gianduja, vanille)
    - AddToCart   : clic sur un bouton Commander d'un produit (lien Takeat ?plat=…)
    - Lead        : inscription à la newsletter (appelé par script.js : window.bdMeta('Lead'))
-   Les boutons « + » du panier Takeat sont dans la fenêtre de Takeat : le site ne les voit pas. */
+   Les boutons « + » du panier Takeat sont dans la fenêtre de Takeat : le site ne les voit pas.
+   Achats : le site n'envoie JAMAIS « Purchase », c'est le widget Takeat qui s'en charge.
+   Pour cela il lit window.takeatAccordPub : true après « Accepter », false après « Refuser »
+   ou retrait de l'accord, non définie tant que le visiteur n'a pas répondu. */
 (function () {
   var PIXEL = '938584735913663';
   var CLE = 'bd-cookies';
@@ -44,6 +47,12 @@
   }
   function noter(choix) {
     try { localStorage.setItem(CLE, JSON.stringify({ choix: choix, t: Date.now() })); } catch (e) {}
+    accordTakeat(choix);
+  }
+  // Choix transmis au widget Takeat (qui envoie lui-même les achats à Meta)
+  function accordTakeat(choix) {
+    if (choix === 'oui') window.takeatAccordPub = true;
+    else if (choix === 'non') window.takeatAccordPub = false;
   }
 
   var actif = false;
@@ -170,6 +179,7 @@
   });
 
   var choix = lire();
+  accordTakeat(choix); // à chaque page : même valeur qu'avant ; rien si pas encore de réponse
   if (choix === 'oui') demarrer();
   function auChargement() {
     if (choix) return;

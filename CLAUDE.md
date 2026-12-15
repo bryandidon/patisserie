@@ -47,6 +47,7 @@ Site vitrine qui présente la marque et **redirige vers l'application de command
 ## Publicité Meta (Pixel)
 - `meta.js` (toutes les pages, page Liens comprise) : bandeau cookies Accepter / Refuser, choix gardé 6 mois (`localStorage` `bd-cookies`), rouvert par le lien « Cookies » du pied de page (`data-cookies`). Le Pixel `938584735913663` ne se charge **qu'après « Accepter »** (RGPD) ; pas de balise `<noscript>`.
 - Événements : PageView, ViewContent (fiches, bûche selon le parfum), AddToCart (clic sur un lien Takeat `?plat=`, nom et prix dans `PRODUITS` de `meta.js` : à tenir à jour avec les prix), Lead (newsletter, via `window.bdMeta` dans `script.js`). Les boutons « + » du panier Takeat ne sont pas visibles par le site.
+- Achats : le site n'envoie **jamais** `Purchase`, le widget Takeat s'en charge. Il lit `window.takeatAccordPub` posé par `meta.js` : `true` (accepté), `false` (refusé ou accord retiré), non définie sans réponse ; reposée à chaque chargement de page. `meta.js` (defer, dans le `<head>`) doit rester chargé avant `widget.js`.
 - Page `/confidentialite` (`confidentialite.html`) : explique Umami, Meta, Brevo, contact, Takeat. Lien dans chaque pied de page.
 - Conversions API : pas encore ; le jeton irait **uniquement** dans une variable Vercel (`META_CAPI_JETON`), jamais dans le code.
 
