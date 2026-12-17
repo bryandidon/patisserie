@@ -19,7 +19,7 @@ Site vitrine qui présente la marque et **redirige vers l'application de command
 - Bouton « Commander Click & Collect » (`data-panier-ou-catalogue`) : panier vide → `/creations` ; panier rempli → panneau Takeat (lu dans `localStorage` `takeat:etat:bryan-didon`).
 - **Rester un maximum sur le site** : le bouton Commander de `liens.html` pointe vers `/creations`.
 - Liens produits : galette `091da5f4-b143-4d4c-8de2-aa8ad6f76f74`, bûche vanille `84724e96-a320-4502-a9fe-34a3eb0c1158`, bûche chocolat `f9de2f43-b2e2-47dc-886b-6cee0001b72b`, bûche exotique `a1e3f6e6-128f-41c9-b348-307a985ca5eb`, pâte à tartiner praliné vanille `74bd453e-48f6-4b58-99b2-41d4fa9a115b`.
-- Pâte à tartiner Noisette (ex-gianduja, 12 € le pot de 200 g, page `noisette.html` servie en `/noisette` ; `/gianduja` y est redirigée dans `vercel.json`) : lien Takeat `https://takeat.fr/bryan-didon/emporter?plat=e138ca73-d74f-41a6-b5e1-bb68dca4479f` sur la fiche et la carte du catalogue.
+- Pâte à tartiner Noisette (ex-gianduja, 12 € le pot de 200 g, photo `pate-a-tartiner-noisette.webp`, page `noisette.html` servie en `/noisette` ; `/gianduja` y est redirigée dans `vercel.json`) : lien Takeat `https://takeat.fr/bryan-didon/emporter?plat=e138ca73-d74f-41a6-b5e1-bb68dca4479f` sur la fiche et la carte du catalogue.
 - Vanille de Madagascar (3, 6 ou 12 gousses : 9 / 16 / 29 €) : lien Takeat `https://takeat.fr/bryan-didon/emporter?plat=7f5dac89-fa34-483f-a90c-27aaf26cb4c3` sur la fiche `/vanille` et la carte du catalogue.
 
 ## Pages produits
