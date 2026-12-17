@@ -5,7 +5,7 @@
 
    Événements envoyés à Meta :
    - PageView    : chaque page vue
-   - ViewContent : fiche produit (bûche selon le parfum choisi, praliné, gianduja, vanille)
+   - ViewContent : fiche produit (bûche selon le parfum choisi, praliné, noisette, vanille)
    - AddToCart   : clic sur un bouton Commander d'un produit (lien Takeat ?plat=…)
    - Lead        : inscription à la newsletter (appelé par script.js : window.bdMeta('Lead'))
    Les boutons « + » du panier Takeat sont dans la fenêtre de Takeat : le site ne les voit pas.
@@ -23,14 +23,14 @@
     'f9de2f43-b2e2-47dc-886b-6cee0001b72b': { nom: 'Bûche chocolat', prix: 55 },
     '84724e96-a320-4502-a9fe-34a3eb0c1158': { nom: 'Bûche vanille', prix: 55 },
     '74bd453e-48f6-4b58-99b2-41d4fa9a115b': { nom: 'Pâte à tartiner praliné vanille', prix: 10 },
-    'e138ca73-d74f-41a6-b5e1-bb68dca4479f': { nom: 'Pâte à tartiner gianduja', prix: 10 },
+    'e138ca73-d74f-41a6-b5e1-bb68dca4479f': { nom: 'Pâte à tartiner Noisette', prix: 12 },
     '7f5dac89-fa34-483f-a90c-27aaf26cb4c3': { nom: 'Vanille de Madagascar', prix: 9 }, // 3 gousses ; 6 : 16 € ; 12 : 29 € (lu sur la fiche)
     '091da5f4-b143-4d4c-8de2-aa8ad6f76f74': { nom: 'Galette des rois' }
   };
   var FICHES = {
     '/buches': null, // selon le parfum, voir plus bas
     '/praline': '74bd453e-48f6-4b58-99b2-41d4fa9a115b',
-    '/gianduja': 'e138ca73-d74f-41a6-b5e1-bb68dca4479f',
+    '/noisette': 'e138ca73-d74f-41a6-b5e1-bb68dca4479f',
     '/vanille': '7f5dac89-fa34-483f-a90c-27aaf26cb4c3'
   };
   var BUCHES = {

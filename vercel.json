@@ -1,6 +1,15 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/galette", "destination": "/creations", "permanent": false }
+    {
+      "source": "/galette",
+      "destination": "/creations",
+      "permanent": false
+    },
+    {
+      "source": "/gianduja",
+      "destination": "/noisette",
+      "permanent": true
+    }
   ]
 }
