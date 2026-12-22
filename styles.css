@@ -774,6 +774,24 @@ html.attente body > :not(.ouverture):not(svg) { display: none !important; }
 .ouverture__reseaux a { color: var(--nuit); text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: .2em; }
 @media (min-width: 48em) { .ouverture__carte { padding: 3rem 2.75rem 2.5rem; } }
 
+/* ---------- Produits en rupture de stock (liste dans stock.js) ---------- */
+.epuise { position: relative; }
+.epuise img:not(.vitrine__survol) { opacity: .5; filter: grayscale(1); }
+.epuise .vitrine__survol { display: none; }
+.epuise::after {
+  content: "Rupture de stock"; position: absolute; z-index: 2; top: 50%; left: 50%;
+  transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none;
+  padding: .55rem 1.1rem; background: rgba(248, 244, 241, .94);
+  border-top: 1px solid var(--or); border-bottom: 1px solid var(--or);
+  font-family: var(--capitale); font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: var(--nuit);
+}
+.autres__carte.epuise::after, .maison__vignettes a.epuise::after, .rail__carte.epuise::after, .saveur__media.epuise::after { padding: .4rem .6rem; font-size: .56rem; letter-spacing: .16em; }
+.rail__carte.epuise::after { top: 50%; left: 4.2rem; }
+.est-epuise, .est-epuise:hover { background: transparent; color: var(--encre-doux); border: 1px solid var(--trait); cursor: not-allowed; pointer-events: none; font-family: var(--capitale); font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; }
+.est-epuise { white-space: nowrap; }
+.saveur .est-epuise { font-size: .66rem; letter-spacing: .12em; padding-inline: 1rem; }
+.parfum--epuise { opacity: .45; }
+
 /* Barre « Commander » en bas de l'écran (téléphone et tablette) :
    visible quand le bouton principal n'est plus à l'écran, et seulement panier vide
    (panier rempli : Takeat affiche son propre bouton « Panier »). */

@@ -468,7 +468,10 @@ if (filtres) {
   const maj = () => {
     if (!pret) return;
     const menuOuvert = menu && !menu.hidden;
-    barre.classList.toggle('is-visible', visibles.size === 0 && !menuOuvert && articlesAuPanier() === 0);
+    // Fiche d'un produit épuisé (stock.js) : pas de barre Commander
+    const lienFiche = fiche && [...fiche.querySelectorAll('.card__commande')].find((l) => !l.closest('[hidden]'));
+    const epuise = lienFiche && lienFiche.classList.contains('est-epuise');
+    barre.classList.toggle('is-visible', visibles.size === 0 && !menuOuvert && !epuise && articlesAuPanier() === 0);
   };
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) visibles.add(en.target); else visibles.delete(en.target); });
