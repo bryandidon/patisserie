@@ -5,7 +5,7 @@
    Pour remettre un produit en vente : le retirer de la liste.
    Effet sur tout le site : photo grisée avec l'étiquette « Rupture de stock », et le bouton
    Commander devient « Rupture de stock » (non cliquable, rien n'est envoyé à Takeat ni à Meta). */
-var EPUISES = ['vanille'];
+var EPUISES = ['vanille', 'chocolat'];
 
 (function () {
   var PRODUITS = {
