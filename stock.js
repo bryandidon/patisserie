@@ -4,8 +4,18 @@
    Exemple : var EPUISES = ['exotique', 'noisette'];
    Pour remettre un produit en vente : le retirer de la liste.
    Effet sur tout le site : photo grisée avec l'étiquette « Rupture de stock », et le bouton
-   Commander devient « Rupture de stock » (non cliquable, rien n'est envoyé à Takeat ni à Meta). */
+   Commander devient « Rupture de stock » (non cliquable, rien n'est envoyé à Takeat ni à Meta).
+
+   Remise en vente programmée : un produit de la liste qui figure aussi dans REMISE_EN_VENTE
+   redevient disponible tout seul à l'heure indiquée (heure de Guadeloupe : -04:00).
+
+   Automatique : quand Takeat indique qu'un produit n'a plus de stock, le site affiche aussi
+   « Rupture de stock » (photo grisée, bouton non cliquable), même s'il n'est pas dans la liste. */
 var EPUISES = ['vanille', 'chocolat'];
+var REMISE_EN_VENTE = {
+  vanille: '2026-12-26T12:00:00-04:00',
+  chocolat: '2026-12-26T12:00:00-04:00'
+};
 
 (function () {
   var PRODUITS = {
@@ -17,8 +27,11 @@ var EPUISES = ['vanille', 'chocolat'];
     'vanille-madagascar': { plat: '7f5dac89-fa34-483f-a90c-27aaf26cb4c3', fiche: '/vanille' },
     galette: { plat: '091da5f4-b143-4d4c-8de2-aa8ad6f76f74', fiche: '/galette' }
   };
-  var liste = EPUISES.filter(function (k) { return PRODUITS[k]; });
-  if (!liste.length) return;
+  var maintenant = Date.now();
+  var liste = EPUISES.filter(function (k) {
+    var retour = REMISE_EN_VENTE[k] && Date.parse(REMISE_EN_VENTE[k]);
+    return PRODUITS[k] && !(retour && maintenant >= retour);
+  });
 
   var chemin = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
   function marquer(el) { if (el) el.classList.add('epuise'); }
@@ -26,7 +39,9 @@ var EPUISES = ['vanille', 'chocolat'];
     document.querySelectorAll('a.rail__carte[href="' + href + '"], a.autres__carte[href="' + href + '"], .maison__vignettes a[href="' + href + '"]').forEach(marquer);
   }
 
-  liste.forEach(function (k) {
+  function epuiser(k) {
+    if (faits[k]) return;
+    faits[k] = true;
     var p = PRODUITS[k];
     // Boutons Commander → « Rupture de stock »
     document.querySelectorAll('a[href*="plat=' + p.plat + '"]').forEach(function (a) {
@@ -36,6 +51,11 @@ var EPUISES = ['vanille', 'chocolat'];
       s.className = a.className + ' est-epuise';
       s.setAttribute('aria-disabled', 'true');
       s.textContent = 'Rupture de stock';
+      // Ce que le widget Takeat a ajouté après le bouton (« − 1 + », « Épuisé », « Plus que N »)
+      var suivant = a.nextElementSibling;
+      while (suivant && suivant.hasAttribute('data-takeat-zone')) {
+        var x = suivant; suivant = suivant.nextElementSibling; x.remove();
+      }
       a.replaceWith(s);
     });
     // Petites cartes vers la fiche
@@ -50,7 +70,33 @@ var EPUISES = ['vanille', 'chocolat'];
     } else if (chemin === p.fiche) {
       marquer(document.querySelector('.produit__media'));
     }
+    // Les 3 bûches épuisées : les cartes vers /buches aussi
+    if (['exotique', 'chocolat', 'vanille'].every(function (b) { return faits[b]; })) cartes('/buches');
+  }
+
+  var faits = {};
+  liste.forEach(epuiser);
+
+  // Page ouverte avant une remise en vente programmée : elle se recharge à l'heure dite.
+  EPUISES.forEach(function (k) {
+    var attente = REMISE_EN_VENTE[k] ? Date.parse(REMISE_EN_VENTE[k]) - maintenant : 0;
+    if (attente > 0 && attente < 864e5) setTimeout(function () { location.reload(); }, attente + 2000);
   });
-  // Les 3 bûches épuisées : les cartes vers /buches aussi
-  if (['exotique', 'chocolat', 'vanille'].every(function (k) { return liste.indexOf(k) >= 0; })) cartes('/buches');
+
+  // Stock Takeat : le widget remplace le bouton d'un produit sans stock par « Épuisé ».
+  // On le repère et on affiche la rupture de stock du site à la place.
+  function verifier() {
+    Object.keys(PRODUITS).forEach(function (k) {
+      if (faits[k]) return;
+      var liens = document.querySelectorAll('a[href*="plat=' + PRODUITS[k].plat + '"]');
+      for (var i = 0; i < liens.length; i++) {
+        var z = liens[i].nextElementSibling;
+        if (z && z.hasAttribute('data-takeat-zone') && z.style.display !== 'none' && z.textContent.trim() === 'Épuisé') {
+          epuiser(k);
+          return;
+        }
+      }
+    });
+  }
+  setInterval(verifier, 1000);
 })();
