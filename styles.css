@@ -562,6 +562,7 @@ main { overflow-x: clip; }
 .produit__texte .card__prix { margin: 1.25rem 0 1.5rem; }
 .produit__texte .card__commande { margin: 0 0 1rem; }
 .produit__retrait { color: var(--encre-doux); font-style: italic; font-size: 1.05rem; margin: 0; }
+.produit__retrait a { color: inherit; text-underline-offset: .15em; }
 .produit .parfums__media { max-width: 34rem; }
 @media (min-width: 900px) {
   .produit__entete { grid-template-columns: 7fr 5fr; }
