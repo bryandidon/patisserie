@@ -98,28 +98,39 @@
     <div class="filtres" role="group" aria-label="Afficher une catégorie" data-filtres>
         <button class="filtre" type="button" aria-pressed="true" data-filtre="tout">Tout</button>
         <button class="filtre" type="button" aria-pressed="false" data-filtre="buches">Bûches</button>
-        <!-- HORS SAISON – galette : retirer ce commentaire en janvier pour la remettre
         <button class="filtre" type="button" aria-pressed="false" data-filtre="galettes">Galettes</button>
-        -->
         <button class="filtre" type="button" aria-pressed="false" data-filtre="tartiner">À tartiner</button>
         <button class="filtre" type="button" aria-pressed="false" data-filtre="epicerie">Épicerie</button>
     </div>
     <div class="vitrine" id="vitrine">
-        <!-- HORS SAISON – galette : retirer ce commentaire en janvier pour la remettre
-        <article class="vitrine__carte" aria-labelledby="carte-galette" data-categorie="galettes">
-          <a class="vitrine__media" href="/galette" tabindex="-1" aria-hidden="true">
-            <img src="images/galette-entiere.webp" width="1535" height="1024" alt="Galette des rois tressée, vue de trois quarts">
+        <article class="vitrine__carte" aria-labelledby="carte-galette-blanche" data-categorie="galettes">
+          <a class="vitrine__media" href="/galette?parfum=blanche" tabindex="-1" aria-hidden="true">
+            <img src="images/galette-entiere.webp" width="1535" height="1024" alt="Galette amande blanche, feuilletage tressé, vue de trois quarts">
           </a>
-          <p class="vitrine__saison">Épiphanie</p>
-          <h2 class="vitrine__nom" id="carte-galette"><a href="/galette">La galette des rois</a></h2>
-          <p class="vitrine__desc">Pâte feuilletée levée, tressée à la main.</p>
-          <p class="vitrine__prix"><span>à partir de</span> 26&nbsp;€</p>
-          <a class="pill pill--cta card__commande" href="https://takeat.fr/bryan-didon/emporter?plat=091da5f4-b143-4d4c-8de2-aa8ad6f76f74" data-suivi="Commander" data-suivi-depuis="catalogue" data-suivi-produit="galette">Commander
+          <p class="vitrine__saison">Épiphanie 2027</p>
+          <h2 class="vitrine__nom" id="carte-galette-blanche"><a href="/galette?parfum=blanche">Galette amande blanche</a></h2>
+          <p class="vitrine__desc">Fine et fondante : une crème 100&nbsp;% amande blanche dans un feuilletage tressé à la main.</p>
+          <p class="vitrine__prix"><span>à partir de</span> <span class="a-completer">… €</span></p>
+          <!-- À COMPLÉTER : lien Takeat de la galette amande blanche (…/emporter?plat=<id>) -->
+          <a class="pill pill--cta card__commande" href="https://takeat.fr/bryan-didon/emporter" data-suivi="Commander" data-suivi-depuis="catalogue" data-suivi-produit="galette blanche">Commander
             <svg class="pill__chevron" aria-hidden="true"><use href="#chevron"/></svg>
           </a>
-          <a class="lien-fiche" href="/galette">Voir la fiche</a>
+          <a class="lien-fiche" href="/galette?parfum=blanche">Voir la fiche</a>
         </article>
-        -->
+        <article class="vitrine__carte" aria-labelledby="carte-galette-rustique" data-categorie="galettes">
+          <a class="vitrine__media" href="/galette?parfum=rustique" tabindex="-1" aria-hidden="true">
+            <img src="images/galette-entiere.webp" width="1535" height="1024" alt="Galette rustique, feuilletage tressé, vue de trois quarts">
+          </a>
+          <p class="vitrine__saison">Épiphanie 2027</p>
+          <h2 class="vitrine__nom" id="carte-galette-rustique"><a href="/galette?parfum=rustique">Galette rustique</a></h2>
+          <p class="vitrine__desc">Plus de caractère : amandes entières et amandes blanches mêlées, dans un feuilletage tressé à la main.</p>
+          <p class="vitrine__prix"><span>à partir de</span> <span class="a-completer">… €</span></p>
+          <!-- À COMPLÉTER : lien Takeat de la galette rustique (…/emporter?plat=<id>) -->
+          <a class="pill pill--cta card__commande" href="https://takeat.fr/bryan-didon/emporter" data-suivi="Commander" data-suivi-depuis="catalogue" data-suivi-produit="galette rustique">Commander
+            <svg class="pill__chevron" aria-hidden="true"><use href="#chevron"/></svg>
+          </a>
+          <a class="lien-fiche" href="/galette?parfum=rustique">Voir la fiche</a>
+        </article>
         <article class="vitrine__carte" aria-labelledby="carte-exotique" data-categorie="buches">
           <a class="vitrine__media" href="/buches?parfum=exotique" tabindex="-1" aria-hidden="true">
             <img src="images/buche-exotique-coupe.webp" width="1000" height="883" alt="Bûche exotique coupée : ganache coco et citron vert, coulis et crémeux mangue passion, biscuit madeleine, croustillant praliné">

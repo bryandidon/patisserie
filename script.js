@@ -171,8 +171,9 @@ if (parfums) {
     document.querySelectorAll('[data-parfum-commande]').forEach((el) => { el.hidden = el.dataset.parfumCommande !== choix; });
     document.querySelectorAll('[data-parfum-detail]').forEach((el) => { el.hidden = el.dataset.parfumDetail !== choix; });
     document.querySelectorAll('[data-parfum-lien]').forEach((a) => { a.href = '/buches?parfum=' + choix; });
-    // Fiche bûches : le titre, l'onglet et la barre du bas prennent le nom du parfum choisi
-    const nom = 'Bûche ' + choix;
+    // Fiche bûches ou galettes : le titre, l'onglet et la barre du bas prennent le nom du parfum choisi
+    const bouton = parfums.querySelector('[data-parfum-btn="' + choix + '"]');
+    const nom = (bouton && bouton.dataset.parfumNom) || 'Bûche ' + choix;
     document.querySelectorAll('[data-parfum-titre], .barre__nom').forEach((el) => { el.textContent = nom; });
     const prix = [...document.querySelectorAll('.produit__texte .card__prix')].find((p) => !p.hidden);
     document.querySelectorAll('.barre__info').forEach((el) => { if (prix) el.textContent = prix.textContent.trim(); });

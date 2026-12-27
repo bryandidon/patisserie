@@ -237,6 +237,7 @@ p { margin: 0 0 1em; }
 
 .lead { font-size: var(--step-1); line-height: 1.45; }
 
+.prices[hidden] { display: none; }
 .prices { display: grid; grid-template-columns: repeat(3, 1fr); margin: 1.75rem 0 2.25rem; border-top: 1px solid var(--trait); }
 .prices div { padding-top: .9rem; }
 .prices div + div { padding-left: 1rem; border-left: 1px solid var(--trait); }
