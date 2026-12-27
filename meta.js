@@ -5,7 +5,7 @@
 
    Événements envoyés à Meta :
    - PageView    : chaque page vue
-   - ViewContent : fiche produit (bûche selon le parfum choisi, praliné, noisette, vanille)
+   - ViewContent : fiche produit (bûche selon le parfum choisi, galette selon le style, praliné, noisette, vanille)
    - AddToCart   : clic sur un bouton Commander d'un produit (lien Takeat ?plat=…)
    - Lead        : inscription à la newsletter (appelé par script.js : window.bdMeta('Lead'))
    Les boutons « + » du panier Takeat sont dans la fenêtre de Takeat : le site ne les voit pas.
@@ -25,10 +25,12 @@
     '74bd453e-48f6-4b58-99b2-41d4fa9a115b': { nom: 'Pâte à tartiner praliné vanille', prix: 10 },
     'e138ca73-d74f-41a6-b5e1-bb68dca4479f': { nom: 'Pâte à tartiner Noisette', prix: 12 },
     '7f5dac89-fa34-483f-a90c-27aaf26cb4c3': { nom: 'Vanille de Madagascar', prix: 9 }, // 3 gousses ; 6 : 16 € ; 12 : 29 € (lu sur la fiche)
-    '091da5f4-b143-4d4c-8de2-aa8ad6f76f74': { nom: 'Galette des rois' }
+    '091da5f4-b143-4d4c-8de2-aa8ad6f76f74': { nom: 'Galette amande blanche', prix: 26 }, // petite ; moyenne 39 € ; grande 49 €
+    '56af0ac2-1575-43bf-a6ce-1a2ba848e9e7': { nom: 'Galette rustique', prix: 26 }
   };
   var FICHES = {
     '/buches': null, // selon le parfum, voir plus bas
+    '/galette': null, // selon la galette choisie
     '/praline': '74bd453e-48f6-4b58-99b2-41d4fa9a115b',
     '/noisette': 'e138ca73-d74f-41a6-b5e1-bb68dca4479f',
     '/vanille': '7f5dac89-fa34-483f-a90c-27aaf26cb4c3'
@@ -38,6 +40,11 @@
     chocolat: 'f9de2f43-b2e2-47dc-886b-6cee0001b72b',
     vanille: '84724e96-a320-4502-a9fe-34a3eb0c1158'
   };
+  var GALETTES = {
+    blanche: '091da5f4-b143-4d4c-8de2-aa8ad6f76f74',
+    rustique: '56af0ac2-1575-43bf-a6ce-1a2ba848e9e7'
+  };
+  var CHOIX = { '/buches': [BUCHES, 'exotique'], '/galette': [GALETTES, 'blanche'] };
 
   function lire() {
     try {
@@ -88,19 +95,20 @@
     var chemin = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
     if (chemin in FICHES) {
       var id = FICHES[chemin];
-      if (chemin === '/buches') {
+      if (CHOIX[chemin]) {
         var parfum = new URLSearchParams(location.search).get('parfum');
-        id = BUCHES[parfum] || BUCHES.exotique;
+        id = CHOIX[chemin][0][parfum] || CHOIX[chemin][0][CHOIX[chemin][1]];
       }
       window.bdMeta('ViewContent', produit(id));
     }
   }
 
-  // Bûches : changer de parfum = voir une autre fiche
+  // Bûches, galettes : changer de parfum = voir une autre fiche
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-parfum-btn]');
-    if (b && location.pathname.indexOf('/buches') === 0 && BUCHES[b.dataset.parfumBtn]) {
-      window.bdMeta('ViewContent', produit(BUCHES[b.dataset.parfumBtn]));
+    var c = CHOIX[location.pathname.replace(/\.html$/, '').replace(/\/$/, '')];
+    if (b && c && c[0][b.dataset.parfumBtn]) {
+      window.bdMeta('ViewContent', produit(c[0][b.dataset.parfumBtn]));
     }
   });
 

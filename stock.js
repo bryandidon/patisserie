@@ -1,6 +1,6 @@
 /* Produits épuisés : ajouter le nom du produit dans la liste ci-dessous, puis enregistrer.
    Noms possibles : 'exotique', 'chocolat', 'vanille' (les bûches), 'praline', 'noisette',
-   'vanille-madagascar', 'galette'.
+   'vanille-madagascar', 'galette-blanche', 'galette-rustique'.
    Exemple : var EPUISES = ['exotique', 'noisette'];
    Pour remettre un produit en vente : le retirer de la liste.
    Effet sur tout le site : photo grisée avec l'étiquette « Rupture de stock », et le bouton
@@ -25,7 +25,8 @@ var REMISE_EN_VENTE = {
     praline: { plat: '74bd453e-48f6-4b58-99b2-41d4fa9a115b', fiche: '/praline' },
     noisette: { plat: 'e138ca73-d74f-41a6-b5e1-bb68dca4479f', fiche: '/noisette' },
     'vanille-madagascar': { plat: '7f5dac89-fa34-483f-a90c-27aaf26cb4c3', fiche: '/vanille' },
-    galette: { plat: '091da5f4-b143-4d4c-8de2-aa8ad6f76f74', fiche: '/galette' }
+    'galette-blanche': { plat: '091da5f4-b143-4d4c-8de2-aa8ad6f76f74', fiche: '/galette?parfum=blanche', parfum: 'blanche' },
+    'galette-rustique': { plat: '56af0ac2-1575-43bf-a6ce-1a2ba848e9e7', fiche: '/galette?parfum=rustique', parfum: 'rustique' }
   };
   var maintenant = Date.now();
   var liste = EPUISES.filter(function (k) {
@@ -62,7 +63,7 @@ var REMISE_EN_VENTE = {
     cartes(p.fiche);
     // Fiche du produit
     if (p.parfum) {
-      if (chemin === '/buches') {
+      if (chemin === '/buches' || chemin === '/galette') {
         marquer(document.querySelector('.galerie[data-parfum-detail="' + p.parfum + '"]'));
         var b = document.querySelector('[data-parfum-btn="' + p.parfum + '"]');
         if (b) { b.classList.add('parfum--epuise'); b.setAttribute('aria-label', b.textContent.trim() + ', en rupture de stock'); }
