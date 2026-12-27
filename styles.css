@@ -242,6 +242,7 @@ p { margin: 0 0 1em; }
 .prices div { padding-top: .9rem; }
 .prices div + div { padding-left: 1rem; border-left: 1px solid var(--trait); }
 .prices dt { color: var(--encre-doux); }
+.prices dt span { display: block; font-size: .85em; }
 .prices dd { margin: 0; font-size: var(--step-2); line-height: 1.1; color: var(--nuit); }
 
 .card__prix { margin-top: 1.25rem; font-size: var(--step-2); line-height: 1.1; color: var(--nuit); }
