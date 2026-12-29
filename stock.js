@@ -13,7 +13,6 @@
    « Rupture de stock » (photo grisée, bouton non cliquable), même s'il n'est pas dans la liste. */
 var EPUISES = ['vanille', 'chocolat', 'noisette'];
 var REMISE_EN_VENTE = {
-  vanille: '2026-12-26T12:00:00-04:00',
   chocolat: '2026-12-26T12:00:00-04:00'
 };
 
