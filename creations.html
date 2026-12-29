@@ -103,6 +103,21 @@
         <button class="filtre" type="button" aria-pressed="false" data-filtre="epicerie">Épicerie</button>
     </div>
     <div class="vitrine" id="vitrine">
+        <article class="vitrine__carte" aria-labelledby="carte-galette-rustique" data-categorie="galettes">
+          <a class="vitrine__media" href="/galette?parfum=rustique" tabindex="-1" aria-hidden="true">
+            <img src="images/galette-entiere.webp" width="1535" height="1024" alt="Galette amande entière, feuilletage tressé, vue de trois quarts">
+            <img class="vitrine__survol" src="images/galette-rustique-coupe.webp" width="1200" height="800" alt="" loading="lazy">
+          </a>
+          <p class="vitrine__saison">Galette des rois signature</p>
+          <h2 class="vitrine__nom" id="carte-galette-rustique"><a href="/galette?parfum=rustique">Galette amande entière</a></h2>
+          <p class="vitrine__desc">Feuilletage pur beurre AOP ultra croustillant et frangipane très moelleuse aux amandes entières et blanches, et une pointe de rhum local.</p>
+          <p class="produit__bio"><span class="bio" title="Vanille issue de l'agriculture biologique"><svg class="bio__icone" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19 13 11"/></g></svg>Vanille bio en gousses</span></p>
+          <p class="vitrine__prix"><span>à partir de</span> 26&nbsp;€</p>
+          <a class="pill pill--cta card__commande" href="https://takeat.fr/bryan-didon/emporter?plat=56af0ac2-1575-43bf-a6ce-1a2ba848e9e7" data-suivi="Commander" data-suivi-depuis="catalogue" data-suivi-produit="galette amande entière">Commander
+            <svg class="pill__chevron" aria-hidden="true"><use href="#chevron"/></svg>
+          </a>
+          <a class="lien-fiche" href="/galette?parfum=rustique">Voir la fiche</a>
+        </article>
         <article class="vitrine__carte" aria-labelledby="carte-galette-blanche" data-categorie="galettes">
           <a class="vitrine__media" href="/galette?parfum=blanche" tabindex="-1" aria-hidden="true">
             <img src="images/galette-entiere.webp" width="1535" height="1024" alt="Galette amande blanche, feuilletage tressé, vue de trois quarts">
@@ -116,21 +131,6 @@
             <svg class="pill__chevron" aria-hidden="true"><use href="#chevron"/></svg>
           </a>
           <a class="lien-fiche" href="/galette?parfum=blanche">Voir la fiche</a>
-        </article>
-        <article class="vitrine__carte" aria-labelledby="carte-galette-rustique" data-categorie="galettes">
-          <a class="vitrine__media" href="/galette?parfum=rustique" tabindex="-1" aria-hidden="true">
-            <img src="images/galette-entiere.webp" width="1535" height="1024" alt="Galette rustique, feuilletage tressé, vue de trois quarts">
-            <img class="vitrine__survol" src="images/galette-rustique-coupe.webp" width="1200" height="800" alt="" loading="lazy">
-          </a>
-          <p class="vitrine__saison">Galette des rois signature</p>
-          <h2 class="vitrine__nom" id="carte-galette-rustique"><a href="/galette?parfum=rustique">Galette rustique</a></h2>
-          <p class="vitrine__desc">Feuilletage pur beurre AOP ultra croustillant et frangipane très moelleuse aux amandes entières et blanches, et une pointe de rhum local.</p>
-          <p class="produit__bio"><span class="bio" title="Vanille issue de l'agriculture biologique"><svg class="bio__icone" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19 13 11"/></g></svg>Vanille bio en gousses</span></p>
-          <p class="vitrine__prix"><span>à partir de</span> 26&nbsp;€</p>
-          <a class="pill pill--cta card__commande" href="https://takeat.fr/bryan-didon/emporter?plat=56af0ac2-1575-43bf-a6ce-1a2ba848e9e7" data-suivi="Commander" data-suivi-depuis="catalogue" data-suivi-produit="galette rustique">Commander
-            <svg class="pill__chevron" aria-hidden="true"><use href="#chevron"/></svg>
-          </a>
-          <a class="lien-fiche" href="/galette?parfum=rustique">Voir la fiche</a>
         </article>
         <article class="vitrine__carte" aria-labelledby="carte-exotique" data-categorie="buches">
           <a class="vitrine__media" href="/buches?parfum=exotique" tabindex="-1" aria-hidden="true">

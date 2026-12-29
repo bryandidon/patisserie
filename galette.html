@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Galettes des rois signature · Bryan Didon Pâtisserie</title>
-  <meta name="description" content="Galettes des rois signature Bryan Didon : pâte feuilletée pur beurre AOP ultra croustillante, frangipane très moelleuse aux gousses de vanille de Madagascar bio, amande blanche ou rustique, en 3 formats. Commande en click &amp; collect, Guadeloupe.">
+  <meta name="description" content="Galettes des rois signature Bryan Didon : pâte feuilletée pur beurre AOP ultra croustillante, frangipane très moelleuse aux gousses de vanille de Madagascar bio, amande entière ou amande blanche, en 3 formats. Commande en click &amp; collect, Guadeloupe.">
   <meta property="og:title" content="Galettes des rois signature · Bryan Didon Pâtisserie">
-  <meta property="og:description" content="Galettes des rois signature Bryan Didon : pâte feuilletée pur beurre AOP ultra croustillante, frangipane très moelleuse aux gousses de vanille de Madagascar bio, amande blanche ou rustique, en 3 formats. Commande en click &amp; collect, Guadeloupe.">
+  <meta property="og:description" content="Galettes des rois signature Bryan Didon : pâte feuilletée pur beurre AOP ultra croustillante, frangipane très moelleuse aux gousses de vanille de Madagascar bio, amande entière ou amande blanche, en 3 formats. Commande en click &amp; collect, Guadeloupe.">
   <meta property="og:image" content="https://www.bryandidon.fr/images/og-bryan-didon.jpg">
   <meta property="og:url" content="https://www.bryandidon.fr/galette">
   <meta property="og:type" content="website">
@@ -94,9 +94,9 @@
 
     <article class="produit__entete" aria-labelledby="produit-titre">
       <div class="produit__media parfums" data-parfums>
-        <div class="galerie" data-galerie data-parfum-detail="blanche">
+        <div class="galerie" data-galerie data-parfum-detail="blanche" hidden>
           <div class="galerie__piste" tabindex="0" role="region" aria-label="Photos de la galette amande blanche">
-            <figure class="galerie__vue"><img src="images/galette-entiere.webp" width="1535" height="1024" alt="Galette amande blanche, feuilletage tressé, vue de trois quarts"></figure>
+            <figure class="galerie__vue"><img src="images/galette-entiere.webp" width="1535" height="1024" alt="Galette amande blanche, feuilletage tressé, vue de trois quarts" loading="lazy"></figure>
             <figure class="galerie__vue"><img src="images/galette-coupe.webp" width="1535" height="1024" alt="Galette amande blanche coupée : le feuilletage et la crème d'amande" loading="lazy"></figure>
           </div>
           <div class="galerie__vignettes" role="group" aria-label="Choisir une vue">
@@ -104,10 +104,10 @@
             <button class="galerie__vignette" type="button" aria-pressed="false" data-vue="1"><img src="images/galette-coupe.webp" alt="" loading="lazy"><span>Découpe</span></button>
           </div>
         </div>
-        <div class="galerie" data-galerie data-parfum-detail="rustique" hidden>
-          <div class="galerie__piste" tabindex="0" role="region" aria-label="Photos de la galette rustique">
-            <figure class="galerie__vue"><img src="images/galette-entiere.webp" width="1535" height="1024" alt="Galette rustique, feuilletage tressé, vue de trois quarts" loading="lazy"></figure>
-            <figure class="galerie__vue"><img src="images/galette-rustique-coupe.webp" width="1200" height="800" alt="Galette rustique coupée : feuilletage doré et crème d'amande dense, aux amandes entières et blanches" loading="lazy"></figure>
+        <div class="galerie" data-galerie data-parfum-detail="rustique">
+          <div class="galerie__piste" tabindex="0" role="region" aria-label="Photos de la galette amande entière">
+            <figure class="galerie__vue"><img src="images/galette-entiere.webp" width="1535" height="1024" alt="Galette amande entière, feuilletage tressé, vue de trois quarts"></figure>
+            <figure class="galerie__vue"><img src="images/galette-rustique-coupe.webp" width="1200" height="800" alt="Galette amande entière coupée : feuilletage doré et crème d'amande dense, aux amandes entières et blanches" loading="lazy"></figure>
           </div>
           <div class="galerie__vignettes" role="group" aria-label="Choisir une vue">
             <button class="galerie__vignette" type="button" aria-pressed="true" data-vue="0"><img src="images/galette-entiere.webp" alt="" loading="lazy"><span>Entière</span></button>
@@ -115,39 +115,39 @@
           </div>
         </div>
         <div class="parfums__choix" role="group" aria-label="Choisir une galette">
-            <button class="parfum" type="button" aria-pressed="true" data-parfum-btn="blanche" data-parfum-nom="Galette amande blanche" data-umami-event="Style de galette" data-umami-event-style="blanche" data-umami-event-depuis="page galette"><span class="parfum__pastille" style="--teinte:#f3e6c4"></span>Amande blanche</button>
-            <button class="parfum" type="button" aria-pressed="false" data-parfum-btn="rustique" data-parfum-nom="Galette rustique" data-umami-event="Style de galette" data-umami-event-style="rustique" data-umami-event-depuis="page galette"><span class="parfum__pastille" style="--teinte:#b07a48"></span>Rustique</button>
+            <button class="parfum" type="button" aria-pressed="true" data-parfum-btn="rustique" data-parfum-nom="Galette amande entière" data-umami-event="Style de galette" data-umami-event-style="rustique" data-umami-event-depuis="page galette"><span class="parfum__pastille" style="--teinte:#b07a48"></span>Amande entière</button>
+            <button class="parfum" type="button" aria-pressed="false" data-parfum-btn="blanche" data-parfum-nom="Galette amande blanche" data-umami-event="Style de galette" data-umami-event-style="blanche" data-umami-event-depuis="page galette"><span class="parfum__pastille" style="--teinte:#f3e6c4"></span>Amande blanche</button>
         </div>
       </div>
       <div class="produit__texte">
         <svg class="lys" aria-hidden="true"><use href="#lys"/></svg>
         <p class="gout__parts gout__parts--seul">Galette des rois signature</p>
-        <h1 class="produit__titre" id="produit-titre" data-parfum-titre>Galette amande blanche</h1>
-        <p class="lead" data-parfum-detail="blanche">Une pâte feuilletée pur beurre AOP ultra croustillante, tressée à la main, et une frangipane très moelleuse, 100&nbsp;% amande blanche, aux gousses de vanille de Madagascar bio, avec une pointe de rhum local.</p>
-        <p class="produit__bio" data-parfum-detail="blanche"><span class="bio" title="Vanille issue de l'agriculture biologique"><svg class="bio__icone" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19 13 11"/></g></svg>Vanille bio en gousses</span></p>
-        <p class="lead" data-parfum-detail="rustique" hidden>Une pâte feuilletée pur beurre AOP ultra croustillante, tressée à la main, et une frangipane très moelleuse aux amandes entières et blanches, aux gousses de vanille de Madagascar bio, avec une pointe de rhum local.</p>
-        <p class="produit__bio" data-parfum-detail="rustique" hidden><span class="bio" title="Vanille issue de l'agriculture biologique"><svg class="bio__icone" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19 13 11"/></g></svg>Vanille bio en gousses</span></p>
-        <dl class="prices" aria-label="Formats et prix" data-parfum-detail="blanche">
+        <h1 class="produit__titre" id="produit-titre" data-parfum-titre>Galette amande entière</h1>
+        <p class="lead" data-parfum-detail="blanche" hidden>Une pâte feuilletée pur beurre AOP ultra croustillante, tressée à la main, et une frangipane très moelleuse, 100&nbsp;% amande blanche, aux gousses de vanille de Madagascar bio, avec une pointe de rhum local.</p>
+        <p class="produit__bio" data-parfum-detail="blanche" hidden><span class="bio" title="Vanille issue de l'agriculture biologique"><svg class="bio__icone" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19 13 11"/></g></svg>Vanille bio en gousses</span></p>
+        <p class="lead" data-parfum-detail="rustique">Une pâte feuilletée pur beurre AOP ultra croustillante, tressée à la main, et une frangipane très moelleuse aux amandes entières et blanches, aux gousses de vanille de Madagascar bio, avec une pointe de rhum local.</p>
+        <p class="produit__bio" data-parfum-detail="rustique"><span class="bio" title="Vanille issue de l'agriculture biologique"><svg class="bio__icone" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19 13 11"/></g></svg>Vanille bio en gousses</span></p>
+        <dl class="prices" aria-label="Formats et prix" data-parfum-detail="blanche" hidden>
           <div><dt>Petite <span>4 à 6 parts</span></dt><dd>26&nbsp;€</dd></div>
           <div><dt>Moyenne <span>6 à 8 parts</span></dt><dd>39&nbsp;€</dd></div>
           <div><dt>Grande <span>8 à 10 parts</span></dt><dd>49&nbsp;€</dd></div>
         </dl>
-        <dl class="prices" aria-label="Formats et prix" data-parfum-detail="rustique" hidden>
+        <dl class="prices" aria-label="Formats et prix" data-parfum-detail="rustique">
           <div><dt>Petite <span>4 à 6 parts</span></dt><dd>26&nbsp;€</dd></div>
           <div><dt>Moyenne <span>6 à 8 parts</span></dt><dd>39&nbsp;€</dd></div>
           <div><dt>Grande <span>8 à 10 parts</span></dt><dd>49&nbsp;€</dd></div>
         </dl>
-        <div class="card__commande-parfum" data-parfum-commande="blanche">
+        <div class="card__commande-parfum" data-parfum-commande="blanche" hidden>
           <a class="pill pill--cta card__commande" href="https://takeat.fr/bryan-didon/emporter?plat=091da5f4-b143-4d4c-8de2-aa8ad6f76f74" data-suivi="Commander" data-suivi-depuis="page galette" data-suivi-style="blanche">Commander la galette
             <svg class="pill__chevron" aria-hidden="true"><use href="#chevron"/></svg>
           </a>
         </div>
-        <div class="card__commande-parfum" data-parfum-commande="rustique" hidden>
+        <div class="card__commande-parfum" data-parfum-commande="rustique">
           <a class="pill pill--cta card__commande" href="https://takeat.fr/bryan-didon/emporter?plat=56af0ac2-1575-43bf-a6ce-1a2ba848e9e7" data-suivi="Commander" data-suivi-depuis="page galette" data-suivi-style="rustique">Commander la galette
             <svg class="pill__chevron" aria-hidden="true"><use href="#chevron"/></svg>
           </a>
         </div>
-        <div class="gout" data-parfum-detail="blanche">
+        <div class="gout" data-parfum-detail="blanche" hidden>
           <p class="gout__titre">Allergènes</p>
           <p class="gout__allergenes">Contient du gluten (blé), du lait, des œufs et des fruits à coque (amandes). Contient une pointe de rhum (alcool).</p>
           <ul class="pictos" role="list">
@@ -157,7 +157,7 @@
             <li class="picto"><span class="picto__rond"><svg aria-hidden="true"><use href="#p-fruits-a-coque"/></svg></span>Fruits à coque</li>
           </ul>
         </div>
-        <div class="gout" data-parfum-detail="rustique" hidden>
+        <div class="gout" data-parfum-detail="rustique">
           <p class="gout__titre">Allergènes</p>
           <p class="gout__allergenes">Contient du gluten (blé), du lait, des œufs et des fruits à coque (amandes). Contient une pointe de rhum (alcool).</p>
           <ul class="pictos" role="list">
@@ -172,7 +172,7 @@
       </div>
     </article>
 
-    <section class="fiche" aria-labelledby="fiche-blanche" data-parfum-detail="blanche">
+    <section class="fiche" aria-labelledby="fiche-blanche" data-parfum-detail="blanche" hidden>
       <header class="section__head">
         <svg class="lys" aria-hidden="true"><use href="#lys"/></svg>
         <h2 class="title" id="fiche-blanche">Galette amande blanche</h2>
@@ -199,10 +199,10 @@
       <p class="fiche__mention">Une question sur les allergènes ? Écrivez-nous avant de commander.</p>
     </section>
 
-    <section class="fiche" aria-labelledby="fiche-rustique" data-parfum-detail="rustique" hidden>
+    <section class="fiche" aria-labelledby="fiche-rustique" data-parfum-detail="rustique">
       <header class="section__head">
         <svg class="lys" aria-hidden="true"><use href="#lys"/></svg>
-        <h2 class="title" id="fiche-rustique">Galette rustique</h2>
+        <h2 class="title" id="fiche-rustique">Galette amande entière</h2>
       </header>
       <div class="fiche__grille">
         <div class="fiche__bloc fiche__bloc--large">

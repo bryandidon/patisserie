@@ -26,7 +26,7 @@
     'e138ca73-d74f-41a6-b5e1-bb68dca4479f': { nom: 'Pâte à tartiner Noisette', prix: 12 },
     '7f5dac89-fa34-483f-a90c-27aaf26cb4c3': { nom: 'Vanille de Madagascar', prix: 9 }, // 3 gousses ; 6 : 16 € ; 12 : 29 € (lu sur la fiche)
     '091da5f4-b143-4d4c-8de2-aa8ad6f76f74': { nom: 'Galette amande blanche', prix: 26 }, // petite ; moyenne 39 € ; grande 49 €
-    '56af0ac2-1575-43bf-a6ce-1a2ba848e9e7': { nom: 'Galette rustique', prix: 26 }
+    '56af0ac2-1575-43bf-a6ce-1a2ba848e9e7': { nom: 'Galette amande entière', prix: 26 }
   };
   var FICHES = {
     '/buches': null, // selon le parfum, voir plus bas
@@ -44,7 +44,7 @@
     blanche: '091da5f4-b143-4d4c-8de2-aa8ad6f76f74',
     rustique: '56af0ac2-1575-43bf-a6ce-1a2ba848e9e7'
   };
-  var CHOIX = { '/buches': [BUCHES, 'exotique'], '/galette': [GALETTES, 'blanche'] };
+  var CHOIX = { '/buches': [BUCHES, 'exotique'], '/galette': [GALETTES, 'rustique'] };
 
   function lire() {
     try {
