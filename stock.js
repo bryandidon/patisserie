@@ -11,7 +11,7 @@
 
    Automatique : quand Takeat indique qu'un produit n'a plus de stock, le site affiche aussi
    « Rupture de stock » (photo grisée, bouton non cliquable), même s'il n'est pas dans la liste. */
-var EPUISES = ['vanille', 'chocolat', 'noisette'];
+var EPUISES = ['vanille', 'chocolat', 'noisette', 'galette-blanche'];
 var REMISE_EN_VENTE = {
   chocolat: '2026-12-26T12:00:00-04:00'
 };
